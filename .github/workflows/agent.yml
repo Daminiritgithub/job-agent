@@ -1,0 +1,25 @@
+name: Job agent
+on:
+  # The live copy also runs every 2 hours, from 8:23 am to 8:23 pm in India:
+  # schedule:
+  #   - cron: "53 2-14/2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: agent
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    # Also limits how many free minutes a stuck run can use.
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: sudo apt-get install -y --no-install-recommends poppler-utils
+      - run: python -m jobs.discover
+        env:
+          AGENT_KEY: ${{ secrets.AGENT_KEY }}
+          APP_ORIGIN: ${{ vars.APP_ORIGIN }}

@@ -1,0 +1,11 @@
+{
+  "name": "damini-job-agent",
+  "private": true,
+  "type": "module",
+  "workspaces": ["worker", "dashboard"],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm test --workspaces --if-present",
+    "build": "npm run build -w dashboard"
+  }
+}

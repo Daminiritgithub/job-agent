@@ -1,0 +1,10 @@
+# Copy to .dev.vars and fill in. That file is never committed.
+# In production these are set with: npx wrangler secret put NAME
+APP_ORIGIN=http://localhost:5173
+ALLOWED_EMAIL=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+# A long random value. Create one with: node -e "console.log(crypto.randomUUID()+crypto.randomUUID())"
+AGENT_KEY=
+# Encrypts the Gmail key. Create one with: node -e "console.log(crypto.getRandomValues(Buffer.alloc(32)).toString('base64'))"
+TOKEN_KEY=
